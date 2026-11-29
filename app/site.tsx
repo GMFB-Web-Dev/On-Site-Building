@@ -272,9 +272,9 @@ export function SiteFooter({ file }: { file: string }) {
           <a
             href="https://www.facebook.com/onsite.building.ltd"
             aria-label="On Site Building on Facebook"
-            style={{ display: "inline-grid", placeItems: "center", width: 44, height: 44, borderRadius: "50%", backgroundColor: "var(--navy)", color: "#fff" }}
+            style={{ display: "inline-grid", alignItems: "center", justifyItems: "start", width: 36, height: 32, marginTop: -14, color: "#fff" }}
           >
-            <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <svg aria-hidden="true" focusable="false" width="13" height="16" viewBox="7 1 11 22" fill="currentColor">
               <path d="M14 22v-9h3l.45-3.5H14V7.26c0-1.01.28-1.7 1.73-1.7h1.85V2.43A24.75 24.75 0 0 0 14.88 2C12.2 2 10.36 3.64 10.36 6.65V9.5H7.33V13h3.03v9H14Z" />
             </svg>
           </a>
