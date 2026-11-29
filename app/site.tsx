@@ -269,6 +269,15 @@ export function SiteFooter({ file }: { file: string }) {
         <div className="footer-contact-details">
           <div><strong>Phone</strong><a href={masterContent.business.phoneHref}>{masterContent.business.phone}</a></div>
           <div><strong>Email</strong><a href={`mailto:${masterContent.business.email}`}>{masterContent.business.email}</a></div>
+          <a
+            href="https://www.facebook.com/onsite.building.ltd"
+            aria-label="On Site Building on Facebook"
+            style={{ display: "inline-grid", alignItems: "center", justifyItems: "start", width: 36, height: 32, marginTop: -14, color: "#fff" }}
+          >
+            <svg aria-hidden="true" focusable="false" width="13" height="16" viewBox="7 1 11 22" fill="currentColor">
+              <path d="M14 22v-9h3l.45-3.5H14V7.26c0-1.01.28-1.7 1.73-1.7h1.85V2.43A24.75 24.75 0 0 0 14.88 2C12.2 2 10.36 3.64 10.36 6.65V9.5H7.33V13h3.03v9H14Z" />
+            </svg>
+          </a>
         </div>
       </div>
       <nav className="footer-link-column" aria-label="Footer services">
