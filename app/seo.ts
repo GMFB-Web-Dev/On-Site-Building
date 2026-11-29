@@ -197,6 +197,7 @@ export const siteStructuredData = {
   "@graph": [
     {
       "@type": "Organization", "@id": businessId, name: SITE_NAME,
+      sameAs: ["https://www.facebook.com/onsite.building.ltd"],
       foundingDate: "2003", legalName: "Onsite Building Construction Limited", alternateName: "Onsite Building",
       url: SITE_URL, logo: absoluteUrl("/osbc-header-logo.png"), image: absoluteUrl(clientImages["home.hero"].src),
       telephone: "+6421715196", email: "onsitebuilding1@gmail.com",
