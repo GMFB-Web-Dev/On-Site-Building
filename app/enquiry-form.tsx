@@ -65,6 +65,18 @@ export function EnquiryForm({ services, phone, phoneHref, email }: EnquiryFormPr
         setMessage(body?.message || (result.status === 413 ? "Please keep your attachments under 3 MB combined." : "We couldn't submit your enquiry. Please try again, or contact us directly."));
         return;
       }
+      // Report a lead only after the server confirms that the enquiry was accepted.
+      // The random submission ID lets the Ads tag deduplicate retries without form values.
+      try {
+        const w = window as Window & { dataLayer?: Record<string, unknown>[] };
+        (w.dataLayer ??= []).push({
+          event: "onsite_enquiry_sent",
+          transaction_id: submissionId.current,
+          page_path: window.location.pathname,
+        });
+      } catch {
+        // A blocked or unavailable analytics tag must not make a successful enquiry fail.
+      }
       form.reset();
       submissionId.current = "";
       setSuccess(true);
@@ -82,7 +94,7 @@ export function EnquiryForm({ services, phone, phoneHref, email }: EnquiryFormPr
     <button type="button" className="cta-button" onClick={() => { setSuccess(false); setErrors({}); setMessage(""); }}>SEND ANOTHER ENQUIRY</button>
   </div>;
 
-  return <form className={styles.form} action="/api/contact" method="post" encType="multipart/form-data" noValidate onSubmit={onSubmit} aria-label="Project enquiry form" aria-busy={pending}>
+  return <form data-clarity-mask="true" className={styles.form} action="/api/contact" method="post" encType="multipart/form-data" noValidate onSubmit={onSubmit} aria-label="Project enquiry form" aria-busy={pending}>
     {message && <div className={styles.notice} role="alert" ref={notice} tabIndex={-1}>
       {message}
       {Object.keys(errors).length > 0 && <ul>{(Object.keys(errors) as ContactField[]).map(field => <li key={field}><a href={`#${id}-${field}`}>{fieldLabels[field]}: {errors[field]}</a></li>)}</ul>}
