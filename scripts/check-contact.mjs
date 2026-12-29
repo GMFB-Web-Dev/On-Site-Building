@@ -123,7 +123,48 @@ test("production uses the explicit production recipient (mocked, no send)", asyn
   assert.equal((await handler(request())).status, 200);
   const body = JSON.parse(calls[0].body);
   assert.deepEqual(body.to, ["onsitebuilding1@gmail.com"]);
+  assert.equal(body.cc, undefined);
   assert.doesNotMatch(body.subject, /Preview/);
+});
+
+test("production sends one enquiry with one server controlled CC and the visitor as reply contact", async () => {
+  const environment = () => ({
+    ...env, VERCEL_ENV: "production", CONTACT_TO_EMAIL: "onsitebuilding1@gmail.com",
+    CONTACT_CC_EMAIL: "team@gmfb.co.nz",
+  });
+  const { handler, calls } = fixture({ environment });
+  const result = await handler(request({ to: "other@example.com", cc: "other@example.com", bcc: "other@example.com" }, [pdf]));
+  assert.equal(result.status, 200);
+  assert.equal(calls.length, 1);
+  const body = JSON.parse(calls[0].body);
+  assert.deepEqual(body.to, ["onsitebuilding1@gmail.com"]);
+  assert.deepEqual(body.cc, ["team@gmfb.co.nz"]);
+  assert.equal(body.bcc, undefined);
+  assert.equal(body.reply_to, "ana@example.com");
+  assert.equal(body.attachments.length, 1);
+});
+
+test("preview never copies a lead, even when a CC is configured", async () => {
+  const { handler, calls } = fixture({ environment: () => ({ ...env, CONTACT_CC_EMAIL: "team@gmfb.co.nz" }) });
+  assert.equal((await handler(request())).status, 200);
+  const body = JSON.parse(calls[0].body);
+  assert.deepEqual(body.to, [env.CONTACT_TO_EMAIL]);
+  assert.equal(body.cc, undefined);
+});
+
+test("invalid and duplicate CC settings cannot change the primary destination", async () => {
+  for (const cc of ["owner@example.com\r\nBcc: bad@example.com", "OWNER@EXAMPLE.COM", "a@example.com,b@example.com"]) {
+    const { handler, calls, logs } = fixture({ environment: () => ({
+      ...env, VERCEL_ENV: "production", CONTACT_TO_EMAIL: "owner@example.com", CONTACT_CC_EMAIL: cc,
+    }) });
+    assert.equal((await handler(request())).status, 200);
+    assert.equal(calls.length, 1);
+    const body = JSON.parse(calls[0].body);
+    assert.deepEqual(body.to, ["owner@example.com"]);
+    assert.equal(body.cc, undefined);
+    assert.equal(logs.length, 1);
+    assert.doesNotMatch(JSON.stringify(logs), /@/);
+  }
 });
 
 test("invalid fields, consent, honeypot and submission identifiers do not call the provider", async () => {
