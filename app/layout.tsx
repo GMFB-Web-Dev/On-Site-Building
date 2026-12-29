@@ -4,6 +4,7 @@ import { Manrope, Montserrat } from "next/font/google";
 import "./globals.css";
 import { SITE_NAME, SITE_URL, siteStructuredData } from "./seo";
 import { JsonLd } from "./seo-components";
+import { MetaMarketingPreferences } from "./meta-marketing-preferences";
 
 const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat" });
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link" href="#main-content">Skip to main content</a>
         <JsonLd scriptKey="site-schema" data={siteStructuredData} />
         {children}
+        <MetaMarketingPreferences />
         <Script id="onsite-tag-manager" strategy="afterInteractive">{`
           (function(w, d) {
             if (!['onsitebuild.co.nz', 'www.onsitebuild.co.nz'].includes(w.location.hostname)) return;
