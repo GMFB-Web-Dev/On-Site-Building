@@ -7,6 +7,7 @@ type ContactEnvironment = {
   RESEND_API_KEY?: string;
   CONTACT_FROM_EMAIL?: string;
   CONTACT_TO_EMAIL?: string;
+  CONTACT_CC_EMAIL?: string;
   VERCEL_ENV?: string;
 };
 
@@ -145,6 +146,11 @@ export function createContactHandler(options: HandlerOptions) {
       return response({ ok: false, message: "The enquiry form is temporarily unavailable. Please contact us by phone or email." }, 503);
     }
 
+    // Only production can copy a lead. Both addresses come from server settings.
+    const copyTo = production ? env.CONTACT_CC_EMAIL?.trim() : undefined;
+    const cc = copyTo && isEmail(copyTo) && copyTo.toLowerCase() !== to.toLowerCase() ? copyTo : undefined;
+    if (copyTo && !cc) logError("Invalid or duplicate enquiry CC omitted. Sending to the primary recipient only.");
+
     const attachments: { filename: string; content: string }[] = [];
     for (const [index, file] of files.entries()) {
       const bytes = Buffer.from(await file.arrayBuffer());
@@ -154,7 +160,7 @@ export function createContactHandler(options: HandlerOptions) {
       attachments.push({ filename: safeFilename(file.name, index), content: bytes.toString("base64") });
     }
     const payload = {
-      from, to: [to], reply_to: fields.email,
+      from, to: [to], ...(cc ? { cc: [cc] } : {}), reply_to: fields.email,
       subject: `${production ? "" : "[Preview] "}Website enquiry: ${fields.service} — ${fields.firstName} ${fields.lastName}`,
       text: [
         production ? "New On Site Building Construction website enquiry" : "PREVIEW TEST — On Site Building Construction website enquiry",
