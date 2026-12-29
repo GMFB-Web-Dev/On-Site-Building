@@ -4,7 +4,7 @@
     "title": "Privacy Policy",
     "metadataTitle": "Privacy Policy | On Site Building",
     "description": "How On Site Building Construction Limited handles information shared through our website and enquiries.",
-    "lastUpdated": "17 November 2026",
+    "lastUpdated": "29 December 2026",
     "intro": [
       "On Site Building Construction Limited operates onsitebuild.co.nz. This statement explains how we handle personal information when you browse our website, contact us or send information about a building project."
     ],
@@ -28,6 +28,25 @@
         "paragraphs": [
           "The systems that host and protect the website may record technical details such as an IP address, the requested page, the time of a request and information about an error. These records help operate the site, identify faults and prevent misuse.",
           "If you follow an external link or use content embedded from another organisation, that provider may receive technical information from your browser and use its own cookies. Its privacy information explains how it handles that data. You can manage cookies in your browser settings."
+        ]
+      },
+      {
+        "heading": "Facebook and Instagram advertising",
+        "paragraphs": [
+          "We may use the Meta Pixel to see which Facebook and Instagram ads lead to enquiries, show relevant ads to people who have visited our website and avoid showing the same ads to people who have already enquired.",
+          "When the Pixel is active, Meta may receive the pages you visit, when you tap a phone link and when you successfully send an enquiry. A tap does not tell us whether a call took place. Meta may also receive your IP address, browser details and cookie identifiers. Meta may match this activity to your Facebook or Instagram account and process it outside New Zealand.",
+          "If you fill in a form on Facebook or Instagram, we receive the contact and project details you choose to share. Our marketing partner, GMFB, may help us manage these enquiries and measure how our ads perform.",
+          "You can manage cookies in your browser and adjust your Meta ad preferences. You can still contact us directly about your project. See Meta’s Privacy Policy for more information."
+        ],
+        "links": [
+          {
+            "label": "Meta ad preferences",
+            "href": "https://www.facebook.com/adpreferences/"
+          },
+          {
+            "label": "Meta’s Privacy Policy",
+            "href": "https://www.facebook.com/privacy/policy/"
+          }
         ]
       },
       {
