@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "./site";
+import { MetaOptOut } from "./meta-opt-out";
 import styles from "./legal.module.css";
 
 type LegalDocument = {
@@ -9,6 +10,7 @@ type LegalDocument = {
   intro: string[];
   sections: {
     heading: string;
+    metaOptOut?: boolean;
     paragraphs: string[];
     links?: { label: string; href: string }[];
   }[];
@@ -43,6 +45,7 @@ export function LegalPage({ document }: { document: LegalDocument }) {
               <section className={styles.section} key={section.heading} aria-labelledby={`legal-section-${index}`}>
                 <h2 id={`legal-section-${index}`}>{section.heading}</h2>
                 {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                {document.path === "/privacy-policy" && section.metaOptOut && <MetaOptOut />}
                 {section.links?.map((link) => (
                   <p className={styles.resourceLink} key={link.href}>
                     {link.href.startsWith("/") ? (

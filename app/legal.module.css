@@ -130,3 +130,24 @@
     padding: 24px 20px;
   }
 }
+
+.preference {
+  padding: 20px;
+  background: #fff;
+  border-left: 4px solid var(--blue);
+}
+
+.preference button {
+  color: #fff;
+  background: var(--navy);
+  border: 0;
+  padding: 13px 20px;
+  min-height: 48px;
+  max-width: 100%;
+  font: 700 16px/1.45 var(--font-manrope), sans-serif;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.preference button:hover { text-decoration: underline; }
+.preference button:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; }

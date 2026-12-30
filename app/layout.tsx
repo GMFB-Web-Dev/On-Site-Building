@@ -31,6 +31,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           (function(w, d) {
             if (!['onsitebuild.co.nz', 'www.onsitebuild.co.nz'].includes(w.location.hostname)) return;
             if (d.querySelector('script[src*="gtm.js?id=GTM-NQCNX9N7"]')) return;
+            // Honour the site opt-out before GTM can initialise, including in restored tabs.
+            function checkMetaOptOut() {
+              try {
+                if (w.localStorage.getItem('onsite:meta:optout') === null) return;
+              } catch {
+                // If the preference cannot be read, keep the Pixel off.
+              }
+              w.onsiteMetaMarketingGranted = false;
+              w.dispatchEvent(new Event('onsite_meta_consent_revoked'));
+            }
+            checkMetaOptOut();
+            w.addEventListener('pageshow', checkMetaOptOut);
+            w.addEventListener('storage', checkMetaOptOut);
             var queue = w.dataLayer = w.dataLayer || [];
             queue.push({'gtm.start': Date.now(), event: 'gtm.js'});
             var script = d.createElement('script');
