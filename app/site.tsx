@@ -7,7 +7,7 @@ import { EnquiryForm } from "./enquiry-form";
 import { clientImages, getProject, projects, serviceMedia, servicePageKeys, type ProjectKey, type SiteImage } from "./client-media";
 import { RevealObserver } from "./reveal-observer";
 import { ServiceAreaMap } from "./service-area-map";
-import { masterContent, pageCopy, copyParagraphs, type CopyPageKey } from "./master-content";
+import { masterContent, pageCopy, copyParagraphs, quoteForPage, type ServiceQuote, type CopyPageKey } from "./master-content";
 import type { BlogKey } from "./content-sections";
 import {
   BenefitsSection,
@@ -207,7 +207,25 @@ function ResponsiveHero({ file }: { file:string }) {
   const images = [original, ...extra].filter((photo, index, all) => all.findIndex(other => other.src === photo.src) === index);
   const hero = pageCopy[page].hero;
   const secondary = page === "about" ? { label: "Explore our projects", href: paths.projects } : file === "hero-services.png" ? { label: "ABOUT US", href: paths.about } : { label: "SERVICES", href: paths.services };
-  return <section className="responsive-hero"><HeroSlideshow images={images} label={`${hero.title} photographs`} /><HeroOverlay/><div className="hero-content"><h1>{hero.title}</h1><p>{copyParagraphs(hero)[0]}</p><div><Link className="cta-button cta-button-on-image" href={paths.contact}>CONTACT</Link><Link className="cta-button cta-button-on-image" href={secondary.href}>{secondary.label}</Link></div></div></section>;
+  const quote = quoteForPage(page);
+  return <section className={quote ? "responsive-hero quote-hero" : "responsive-hero"}>
+    <HeroSlideshow images={images} label={`${hero.title} photographs`} />
+    <HeroOverlay />
+    <div className="hero-content">
+      {quote && <span className="builder-origin">Based in Manurewa <span aria-hidden="true">·</span> Est. 2003</span>}
+      <h1>{hero.title}</h1>
+      <p>{copyParagraphs(hero)[0]}</p>
+      {quote ? <div className="quote-actions">
+        <a className="cta-button quote-primary" href="#request-quote">{quote.label}
+          <svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6" /></svg>
+        </a>
+        <a className="cta-button quote-call" href={masterContent.business.phoneHref}>Call {masterContent.business.phone}</a>
+      </div> : <div>
+        <Link className="cta-button cta-button-on-image" href={paths.contact}>CONTACT</Link>
+        <Link className="cta-button cta-button-on-image" href={secondary.href}>{secondary.label}</Link>
+      </div>}
+    </div>
+  </section>;
 }
 
 function HomeAbout() {
@@ -244,8 +262,9 @@ function ContactCTA({ blue = false }: { blue?: boolean }) {
   </div></div></section>;
 }
 
-function EnquirySection({ withMap = true }: { withMap?: boolean }) {
-  return <section className={`enquiry-section ${withMap ? "with-map" : ""}`}><div className="content-shell enquiry-grid"><EnquiryForm services={Object.values(masterContent.services.labels)} phone={masterContent.business.phone} phoneHref={masterContent.business.phoneHref} email={masterContent.business.email} />{withMap && <ServiceAreaMap className="map-panel" />}</div></section>;
+function EnquirySection({ withMap = true, quote }: { withMap?: boolean; quote?: ServiceQuote }) {
+  return <section className={`enquiry-section ${withMap ? "with-map" : ""}`}><div id={quote ? "request-quote" : undefined} className="content-shell enquiry-grid">
+    <EnquiryForm quote={quote} services={Object.values(masterContent.services.labels)} phone={masterContent.business.phone} phoneHref={masterContent.business.phoneHref} email={masterContent.business.email} />{withMap && <ServiceAreaMap className="map-panel" />}</div></section>;
 }
 
 export function SiteFooter({ file }: { file: string }) {
@@ -341,7 +360,7 @@ function VisualSection({ section, page }: { section: Section; page: PageKey }) {
   if (file === "blog-related.png") return <RelatedBlogsSection page={page as BlogKey} />;
   if (file === "contact-map.png") return <ServiceAreaSection />;
   if (file.startsWith("contact-strip")) return <ContactCTA blue={file.includes("whitford") || file.includes("new-lynn") || file.includes("blogs") || file.includes("blog") || file.includes("about")} />;
-  if (file.startsWith("contact-form-map")) return <EnquirySection />;
+  if (file.startsWith("contact-form-map")) return <EnquirySection quote={quoteForPage(page)} />;
   if (file === "contact-form.png") return <EnquirySection withMap={false} />;
   if (file.startsWith("footer-")) return <SiteFooter file={file} />;
   return null;

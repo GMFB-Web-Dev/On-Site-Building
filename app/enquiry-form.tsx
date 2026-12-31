@@ -7,8 +7,9 @@ import {
   type ContactErrors, type ContactField,
 } from "./lib/contact-validation";
 import styles from "./enquiry-form.module.css";
+import type { ServiceQuote } from "./master-content";
 
-type EnquiryFormProps = { services: string[]; phone: string; phoneHref: string; email: string };
+type EnquiryFormProps = { quote?: ServiceQuote; services: string[]; phone: string; phoneHref: string; email: string };
 type SubmissionResponse = { ok?: boolean; message?: string; errors?: ContactErrors };
 
 const fieldLabels: Record<ContactField, string> = {
@@ -17,7 +18,7 @@ const fieldLabels: Record<ContactField, string> = {
   timeframe: "Preferred timeframe", message: "Message", consent: "Contact permission", files: "Attachments",
 };
 
-export function EnquiryForm({ services, phone, phoneHref, email }: EnquiryFormProps) {
+export function EnquiryForm({ quote, services, phone, phoneHref, email }: EnquiryFormProps) {
   const id = useId();
   const [errors, setErrors] = useState<ContactErrors>({});
   const [message, setMessage] = useState("");
@@ -94,7 +95,8 @@ export function EnquiryForm({ services, phone, phoneHref, email }: EnquiryFormPr
     <button type="button" className="cta-button" onClick={() => { setSuccess(false); setErrors({}); setMessage(""); }}>SEND ANOTHER ENQUIRY</button>
   </div>;
 
-  return <form data-clarity-mask="true" className={styles.form} action="/api/contact" method="post" encType="multipart/form-data" noValidate onSubmit={onSubmit} aria-label="Project enquiry form" aria-busy={pending}>
+  return <form data-clarity-mask="true" className={styles.form} action="/api/contact" method="post" encType="multipart/form-data" noValidate onSubmit={onSubmit} aria-label={quote?.label ?? "Project enquiry form"} aria-busy={pending}>
+    {quote && <div className="quote-intro"><h2>{quote.label}</h2><p>{quote.hint}</p></div>}
     {message && <div className={styles.notice} role="alert" ref={notice} tabIndex={-1}>
       {message}
       {Object.keys(errors).length > 0 && <ul>{(Object.keys(errors) as ContactField[]).map(field => <li key={field}><a href={`#${id}-${field}`}>{fieldLabels[field]}: {errors[field]}</a></li>)}</ul>}
@@ -110,7 +112,7 @@ export function EnquiryForm({ services, phone, phoneHref, email }: EnquiryFormPr
         <label htmlFor={`${id}-email`}>EMAIL*<input {...fieldProps("email")} type="email" autoComplete="email" placeholder="Email" maxLength={254} required />{fieldError("email")}</label>
         <label htmlFor={`${id}-phone`}>PHONE*<input {...fieldProps("phone")} type="tel" autoComplete="tel" placeholder="+64 21 345 6789" maxLength={30} required />{fieldError("phone")}</label>
       </div>
-      <label htmlFor={`${id}-service`}>SELECT A SERVICE*<select {...fieldProps("service")} defaultValue="" required><option value="">Select a service...</option>{services.map(service => <option key={service} value={service}>{service.toLowerCase().replace(/\b[a-z]/g, letter => letter.toUpperCase())}</option>)}</select>{fieldError("service")}</label>
+      <label htmlFor={`${id}-service`}>SELECT A SERVICE*<select {...fieldProps("service")} defaultValue={quote?.service ?? ""} required><option value="">Select a service...</option>{services.map(service => <option key={service} value={service}>{service.toLowerCase().replace(/\b[a-z]/g, letter => letter.toUpperCase())}</option>)}</select>{fieldError("service")}</label>
       <div className="field-pair">
         <label htmlFor={`${id}-location`}>PROJECT SUBURB OR TOWN*<input {...fieldProps("location")} autoComplete="address-level2" placeholder="e.g. Manurewa" maxLength={120} required aria-describedby={`${id}-location-help${errors.location ? ` ${id}-location-error` : ""}`} />{fieldError("location")}</label>
         <label htmlFor={`${id}-size`}>PROJECT SIZE<select {...fieldProps("size")} defaultValue=""><option value="">Select a size (optional)</option>{PROJECT_SIZES.map(size => <option key={size}>{size}</option>)}</select>{fieldError("size")}</label>
@@ -127,7 +129,7 @@ export function EnquiryForm({ services, phone, phoneHref, email }: EnquiryFormPr
         {fieldError("consent")}
       </div>
       <div className={styles.trap} aria-hidden="true"><label htmlFor={`${id}-website`}>Leave this field blank<input id={`${id}-website`} name="website" type="text" autoComplete="off" tabIndex={-1} /></label></div>
-      <button className="cta-button" type="submit" disabled={pending}>{pending ? "SENDING..." : "SUBMIT ENQUIRY"}</button>
+      <button className="cta-button" type="submit" disabled={pending}>{pending ? "SENDING..." : quote ? "SEND QUOTE REQUEST" : "SUBMIT ENQUIRY"}</button>
     </fieldset>
     <p className={styles.status} role="status" aria-live="polite">{pending ? "Submitting your enquiry. Please keep this page open." : ""}</p>
     <noscript><p>Please enable JavaScript to use this form, or contact us at <a href={phoneHref}>{phone}</a> or <a href={`mailto:${email}`}>{email}</a>.</p></noscript>

@@ -29,13 +29,13 @@ export const pageDetails: Record<SitePageKey, PageDetails> = {
     label: "New home builders",
   },
   serviceRenovations: {
-    title: "House Renovations in South Auckland | On Site Building",
-    description: "House renovations and alterations across South Auckland and wider Auckland. Discuss layout changes and structural work with our Manurewa-based builders.",
+    title: "Home Renovations & Alterations Auckland | On Site Building",
+    description: "Request a quote from our Manurewa team for kitchen and bathroom renovations, open-plan living or structural alterations across Auckland.",
     label: "House renovations",
   },
   serviceExtensions: {
-    title: "Home Extensions in South Auckland | On Site Building",
-    description: "Plan a house extension with our South Auckland builders. Discuss extra bedrooms, living areas and how new spaces connect naturally to your existing home.",
+    title: "Home Additions & Extensions Auckland | On Site Building",
+    description: "Request a quote for a home extension in Auckland. Our Manurewa builders plan bedroom additions and larger living areas around your existing home.",
     label: "Home extensions",
   },
   serviceDesignBuild: {

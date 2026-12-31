@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ServiceAreaMap } from "./service-area-map";
 import { paths } from "./site-routes";
-import { copyParagraphs, copySubsections, getCopySection, masterContent, pageCopy, type CopyNode, type CopyPageKey, type CopySection } from "./master-content";
+import { copyParagraphs, copySubsections, getCopySection, masterContent, pageCopy, quoteForPage, type CopyNode, type CopyPageKey, type CopySection } from "./master-content";
 
 import { clientImages, projects, getProject, serviceMedia, type ProjectKey } from "./client-media";
 import { PhotoGallery } from "./interactive-sections";
@@ -89,12 +89,16 @@ export function MissionSection() {
 export function BenefitsSection({ service = "service" }: { service?: ServiceKey }) {
   const content = pageCopy[servicePages[service]].sections[1];
   const image = serviceMedia[service].benefits;
+  const quote = quoteForPage(servicePages[service]);
   const icons = ["benefit-customisation.png", "benefit-efficiency.png", "benefit-trades.png", "benefit-design.png"];
   return <section className="benefits-section figma-benefits-section"><div className={`content-shell benefits-layout ${image ? "" : "benefits-without-photo"}`}>
     {image && <div className="benefits-photo"><Image src={image.src} alt={image.alt} fill sizes="(max-width: 900px) 100vw, 45vw" /></div>}
     <div className="benefits-content"><SectionHeading title={content.title} /><div className="benefit-grid">
       {copySubsections(content).map((item, index) => <article className="benefit-card" key={item.title}><span><Image src={`/icons/${icons[index]}`} alt="" width={48} height={48} unoptimized /></span><h3>{item.title}</h3><CopyNodes nodes={item.nodes} /></article>)}
-    </div><Link className="cta-button outline-button" href={paths.contact}>CONTACT</Link></div>
+    </div>
+      {quote ? <a className="cta-button outline-button" href="#request-quote">{quote.label}</a>
+        : <Link className="cta-button outline-button" href={paths.contact}>CONTACT</Link>}
+    </div>
   </div></section>;
 }
 

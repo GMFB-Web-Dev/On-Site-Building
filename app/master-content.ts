@@ -67,3 +67,24 @@ export const masterContent = {
   certification: { title: certification.title, description: copyParagraphs(certification)[0] },
   contact: { title: contact.title, description: copyParagraphs(contact)[0], emailLabel: contactItems[0].title.toUpperCase(), phoneLabel: contactItems[1].title.toUpperCase(), areasLabel: contactItems[2].title.toUpperCase() },
 };
+
+export const serviceQuotes = {
+  serviceRenovations: {
+    label: "Request a renovation quote",
+    service: masterContent.services.labels.renovations,
+    hint: "Tell us your suburb and which rooms you want to change. You can attach photos of the space or your renovation plans.",
+  },
+  serviceExtensions: {
+    label: "Request an extension quote",
+    service: masterContent.services.labels.extensions,
+    hint: "Tell us your suburb and where you need more space. You can attach plans or photos showing the house and access to the site.",
+  },
+};
+
+export type ServiceQuote = (typeof serviceQuotes)[keyof typeof serviceQuotes];
+
+export function quoteForPage(page: string) {
+  return page === "serviceRenovations" || page === "serviceExtensions"
+    ? serviceQuotes[page]
+    : undefined;
+}

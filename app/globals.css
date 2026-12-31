@@ -580,3 +580,49 @@ a.project-tile:hover img { transform: scale(1.055); }
 
 /* Keep service names and mobile dropdown titles readable, not all-caps. */
 .service-dropdown-menu a,.mobile-service-menu a { text-transform: none; }
+
+/* Renovation and extension enquiries keep the site's photography and navigation. */
+.quote-hero {
+  height: auto;
+  min-height: calc(100svh - var(--site-header-height));
+  padding-block: clamp(40px, 7svh, 94px);
+}
+.quote-hero > .hero-shade {
+  opacity: 1;
+  background: linear-gradient(180deg, rgba(5, 19, 39, .3), rgba(6, 21, 44, .63) 46%, rgba(5, 19, 39, .55));
+}
+.builder-origin {
+  display: inline-flex;
+  align-items: center;
+  gap: .8em;
+  margin-bottom: 20px;
+  font: 700 clamp(11px, 1vw, 14px)/1.5 var(--font-montserrat), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+}
+.builder-origin::before, .builder-origin::after { content: ""; width: 36px; height: 2px; background: #97bfff; }
+.quote-hero h1 { text-wrap: balance; line-height: 1.1; letter-spacing: .012em; font-size: clamp(38px, 5vw, 66px); }
+.quote-hero p { margin: 24px auto 34px; max-width: 690px; text-wrap: pretty; font-size: clamp(16px, 1.4vw, 19px); font-weight: 500; line-height: 1.6; }
+.quote-actions .cta-button {
+  gap: 14px;
+  padding: 14px 23px;
+  min-height: 54px;
+  --button-border: white;
+  --button-text: white;
+  --button-fill: var(--navy);
+  --button-fill-text: white;
+}
+.quote-actions .quote-primary { background: white; color: var(--navy); }
+.quote-actions .cta-button:hover { background: var(--navy); border-color: white; color: white; }
+#request-quote { scroll-margin-top: calc(var(--site-header-height) + 24px); }
+.quote-intro { color: #071f43; }
+.quote-intro h2 { margin: 0; font-size: clamp(21px, 2vw, 30px); line-height: 1.2; font-weight: 800; }
+.quote-intro p { margin: 10px 0 0; font: 500 16px/1.55 var(--font-manrope),sans-serif; }
+@media (max-width: 680px) {
+  .quote-hero h1 { font-size: clamp(24px, 9vw, 44px); }
+  .quote-hero p { margin: 18px auto 26px; max-width: 430px; }
+  .quote-hero .quote-actions { flex-direction: column; max-width: 340px; gap: 12px; margin: auto; }
+  .quote-actions .cta-button { min-height: 50px; font-size: 15px; padding: 12px; gap: 8px; }
+  .builder-origin { gap: .55em; letter-spacing: .09em; }
+  .builder-origin::before, .builder-origin::after { width: 15px; }
+}
