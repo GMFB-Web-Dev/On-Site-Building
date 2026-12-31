@@ -388,7 +388,7 @@ export function SitePage({ page }: { page: PageKey }) {
     <main id="main-content">
       {config.projectHero && <ProjectHero hero={config.projectHero} project={page as ProjectKey} />}
       {rest.filter(section => !section[0].startsWith("testimonials") && !section[0].startsWith("footer-")).map((section, index) =>
-        <div key={section[0]} data-reveal={section[3] === "hero" ? undefined : ""}>
+        <div key={section[0]} data-reveal={section[3] === "hero" || (section[3] === "form" && quoteForPage(page)) ? undefined : ""}>
           {config.spacer && index === 1 ? <div style={{height:config.spacer,background:"var(--blue)"}} /> : null}
           <VisualSection section={section} page={page} />
         </div>)}
